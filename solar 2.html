@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Day - Solar Energy Project</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f7fb;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0077b6, #00b4d8);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+    section {
+      background: white;
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    h2 {
+      color: #0077b6;
+      margin-bottom: 1rem;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .participants input, .participants button {
+      padding: 0.5rem;
+      margin: 0.3rem 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 100%;
+      font-size: 1rem;
+    }
+    .participants button {
+      background: #0077b6;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    .participants button:hover {
+      background: #023e8a;
+    }
+    .participant-list {
+      margin-top: 1rem;
+      background: #f1f9ff;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    .participant-list p {
+      margin: 0.3rem 0;
+      font-weight: 500;
+    }
+    .qr-code {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .qr-code img {
+      width: 180px;
+      height: 180px;
+      border: 8px solid #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #0077b6;
+      color: white;
+      margin-top: 2rem;
+    }
+    @media(max-width:768px){
+      header h1 { font-size: 2rem; }
+      .container { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎉 Happy Engineering Day 🎉</h1>
+    <p>Celebrating innovation, creativity, and problem-solving</p>
+  </header>
+
+  <div class="container">
+    <section>
+      <h2>Project Name: Solar Energy</h2>
+      <p><strong>Solar Energy</strong> is one of the most promising renewable energy sources. It harnesses the power of the sun to generate electricity and heat, reducing dependence on fossil fuels and promoting sustainability.</p>
+    </section>
+
+    <section>
+      <h2>Purpose & Need of Solar Energy</h2>
+      <p>The main purpose of solar energy is to provide clean, renewable, and sustainable power. With increasing global energy demands, solar energy helps reduce greenhouse gas emissions, lowers electricity costs, and ensures energy independence for future generations.</p>
+    </section>
+
+    <section>
+      <h2>Advantages</h2>
+      <ul>
+        <li>Renewable and sustainable energy source</li>
+        <li>Reduces electricity bills</li>
+        <li>Low maintenance costs</li>
+        <li>Environment-friendly (no pollution)</li>
+        <li>Can be installed in remote areas</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Disadvantages</h2>
+      <ul>
+        <li>High initial installation cost</li>
+        <li>Depends on sunlight availability</li>
+        <li>Energy storage (batteries) is expensive</li>
+        <li>Requires large space for solar panels</li>
+      </ul>
+    </section>
+
+    <section class="participants">
+      <h2>Participants</h2>
+      <input type="text" id="name" placeholder="Enter participant name">
+      <input type="text" id="role" placeholder="Enter role (e.g., Designer, Researcher)">
+      <button onclick="addParticipant()">Add Participant</button>
+      <div class="participant-list" id="participantList"></div>
+    </section>
+
+    <section class="qr-code">
+      <h2>Scan to Access Website</h2>
+      <p>Judges can directly scan this QR code to open the website on their mobile.</p>
+      <img src="https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=https://example.com" alt="QR Code">
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Engineering Day | Solar Energy Project</p>
+  </footer>
+
+  <script>
+    function addParticipant(){
+      const name = document.getElementById('name').value.trim();
+      const role = document.getElementById('role').value.trim();
+      if(name && role){
+        const list = document.getElementById('participantList');
+        const p = document.createElement('p');
+        p.textContent = `${name} - ${role}`;
+        list.appendChild(p);
+        document.getElementById('name').value = '';
+        document.getElementById('role').value = '';
+      } else {
+        alert("Please enter both name and role.");
+      }
+    }
+  </script>
+</body>
+</html>
